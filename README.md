@@ -3,7 +3,7 @@
 Before you buy a recipe and the mats: the trainer shows your equipped item beside it, like
 any other upgrade.
 
-For WoW Forever. Does one job: clearer trainers.
+For WoW Forever. Does one job: compares trainer recipes with the gear you wear.
 
 ![A Tailoring trainer with the mouse on Azure Silk Gloves: before, only the recipe tooltip; with
 Meio Trainer Compare, the equipped Sage's Gloves beside it](docs/before-after.png)

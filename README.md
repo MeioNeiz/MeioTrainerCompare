@@ -3,7 +3,7 @@
 Before you buy a recipe and the mats: the trainer shows your equipped item beside it, like
 any other upgrade.
 
-For WoW Forever.
+For WoW Forever. Does one job: clearer trainers.
 
 ![A Tailoring trainer with the mouse on Azure Silk Gloves: before, only the recipe tooltip; with
 Meio Trainer Compare, the equipped Sage's Gloves beside it](docs/before-after.png)
@@ -35,7 +35,8 @@ quests, then levels 34, 36 and 38 with each spell's cost](docs/all-spells.png)
 - Demon tomes: which your demons already know, also marked Known at the demon trainer
 - Profession recipes you haven't learned and where to get them
 
-Settings: Esc > Options > AddOns > MeioTrainerCompare, or `/mtc settings`.
+Settings: Esc > Options > AddOns > MeioTrainerCompare, or `/mtc settings`. New extras
+start off.
 
 - `/mtc`: open the list; `/mtc tomes`: demon tomes; `/mtc recipes`: profession recipes
 - `/mtc button on|off`: All spells button on the trainer and spell book

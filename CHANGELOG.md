@@ -1,5 +1,9 @@
 # MeioTrainerCompare
 
+## 2.0.1
+
+- Fixed: demon tomes and the summon-once note on non-English clients
+
 ## 2.0.0
 
 - Every spell your class trainer teaches, now and later, with costs: `/mtc` or the All spells

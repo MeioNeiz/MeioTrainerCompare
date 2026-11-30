@@ -4,9 +4,6 @@
 local _, T = ...
 local GOLD, WHITE, MUTED, GOOD = "|cffffd100", "|cffffffff", "|cff999999", "|cff80ff80"
 local AHEAD = 50 -- skill points ahead shown without "Show learned and later"
-local LINES = { Alchemy = 171, Blacksmithing = 164, Cooking = 185, Enchanting = 333,
-  Engineering = 202, ["First Aid"] = 129, Fishing = 356, Herbalism = 182, Leatherworking = 165,
-  Mining = 186, Skinning = 393, Tailoring = 197 }
 local SOURCE = { { 1, "Trainer" }, { 2, "Vendor" }, { 8, "Quest" }, { 4, "Drop" }, { 16, "Object" },
   { 32, "Crafted" } }
 
@@ -17,15 +14,6 @@ function T.Professions()
     for _, idx in ipairs({ GetProfessions() }) do
       local name, _, rank, max, _, _, line = GetProfessionInfo(idx)
       if T.Usable(line) and line and T.Recipes[line] then
-        out[#out + 1] = { line = line, name = name, rank = rank or 0, max = max or 0 }
-      end
-    end
-  end
-  if #out == 0 and GetNumSkillLines and GetSkillLineInfo then
-    for i = 1, GetNumSkillLines() do
-      local name, header, _, rank, _, _, max = GetSkillLineInfo(i)
-      local line = not header and LINES[name]
-      if line and T.Recipes[line] then
         out[#out + 1] = { line = line, name = name, rank = rank or 0, max = max or 0 }
       end
     end

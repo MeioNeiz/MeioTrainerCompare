@@ -6,8 +6,21 @@
 local _, T = ...
 local GOLD, WHITE, MUTED, GOOD = "|cffffd100", "|cffffffff", "|cff999999", "|cff80ff80"
 local SUMMON = { Imp = 688, Voidwalker = 697, Succubus = 712, Felhunter = 691 }
--- the two Sayaad share their tomes, listed as the Succubus's
-local FAMILY = { Incubus = "Succubus" }
+-- the demon out, by creature ID: the family name is localised
+local CREATURE = { [416] = "Imp", [1860] = "Voidwalker", [1863] = "Succubus", [417] = "Felhunter" }
+-- English family names: the two Sayaad share their tomes, listed as the Succubus's
+local FAMILY = { Imp = "Imp", Voidwalker = "Voidwalker", Succubus = "Succubus",
+  Felhunter = "Felhunter", Incubus = "Succubus" }
+
+local function PetDemon()
+  local guid = UnitGUID("pet")
+  if T.Usable(guid) and guid then
+    local id = tonumber((select(6, strsplit("-", guid))))
+    if CREATURE[id] then return CREATURE[id] end
+  end
+  local fam = UnitCreatureFamily and UnitCreatureFamily("pet")
+  return T.Usable(fam) and fam and FAMILY[fam] or nil
+end
 
 local tomes, byItem
 local function Tomes()
@@ -52,10 +65,13 @@ T.TomeKnown = Known
 
 function T.ScanPet()
   if not (T.char and Warlock() and UnitExists("pet")) then return end
-  local fam = UnitCreatureFamily and UnitCreatureFamily("pet")
-  if T.Usable(fam) and fam then T.char.petSeen[FAMILY[fam] or fam] = true end
+  local demon = PetDemon()
+  if demon then T.char.petSeen[demon] = true end
   for _, t in ipairs(Tomes()) do
-    if InPetBook(t.spell) then T.char.petSpells[t.spell] = true end
+    if InPetBook(t.spell) then
+      T.char.petSpells[t.spell] = true
+      T.char.petSeen[t.demon] = true
+    end
   end
 end
 
@@ -99,9 +115,16 @@ local function TomeRows(db)
   end
   local rows = {}
   local function Add(t, color, right)
-    local name = C_Item.GetItemNameByID and C_Item.GetItemNameByID(t.item)
-    name = T.Usable(name) and name or ("Item " .. t.item)
-    name = name:gsub("^Grimoire of ", "")
+    -- the spell and its rank: the item name's "Grimoire of" is localised
+    local name = SpellName(t.spell)
+    local rank = name and C_Spell.GetSpellSubtext and C_Spell.GetSpellSubtext(t.spell)
+    if name and T.Usable(rank) and rank and rank ~= "" then
+      name = name .. " (" .. rank .. ")"
+    end
+    if not name then
+      name = C_Item.GetItemNameByID and C_Item.GetItemNameByID(t.item)
+      name = T.Usable(name) and name or ("Item " .. t.item)
+    end
     rows[#rows + 1] = { icon = C_Item.GetItemIconByID and C_Item.GetItemIconByID(t.item) or 133738,
       text = color .. name .. "|r " .. MUTED .. t.demon .. "|r", right = right, tip = ItemTip(t.item) }
   end

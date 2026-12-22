@@ -1,7 +1,7 @@
 {
   "title": "Meio Trainer Compare",
   "wagoSlug": "trainercompare",
-  "summary": "Shows your equipped gear beside trainer recipes: see if the craft is an upgrade first.",
+  "summary": "Compares trainer recipes with your gear and lists every class spell to train, with costs.",
   "cfCategory": "Tooltip",
   "cfExtra": [
     "Professions"
@@ -20,6 +20,11 @@
       "file": "all-spells.png",
       "title": "All spells",
       "description": "Every spell your class trainer teaches, by level, with costs"
+    },
+    {
+      "file": "train-all.png",
+      "title": "Train all",
+      "description": "One button trains every spell you can, after a question naming the spells and the cost. Off by default: turn it on with /mtc trainall on"
     },
     {
       "file": "cloak.png",

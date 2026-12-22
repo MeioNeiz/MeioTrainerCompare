@@ -3,7 +3,7 @@
 ## Notes: Every spell your class trainer teaches, now and later, with costs; demon tomes; profession recipes and where they come from; equipped gear beside trainer recipes. /mtc
 ## Category: Meio
 ## IconTexture: Interface\Icons\Trade_Tailoring
-## Version: 2.0.1
+## Version: 2.1.0
 ## Author: MeioNeiz
 ## X-Website: https://github.com/MeioNeiz/MeioTrainerCompare
 ## X-License: MIT
@@ -19,5 +19,6 @@ SpellList.lua
 Recipes.lua
 Planner.lua
 Tomes.lua
+TrainAll.lua
 Professions.lua
 Settings.lua

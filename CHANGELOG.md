@@ -1,5 +1,11 @@
 # MeioTrainerCompare
 
+## 2.1.0
+
+- New, off at first: a Train all button on the class trainer (`/mtc trainall on`, or Train all
+  button in Settings). It asks first, naming the spells and what they cost, then
+  trains those and nothing else. Short on gold, it offers what you can afford
+
 ## 2.0.1
 
 - Fixed: demon tomes and the summon-once note on non-English clients

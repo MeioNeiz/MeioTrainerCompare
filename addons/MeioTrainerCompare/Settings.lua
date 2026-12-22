@@ -6,6 +6,8 @@ T.OPTIONS = {
     tip = "An \"All spells\" button on the class trainer and the spell book opens the list (/mtc button on||off)." },
   tomes = { label = "Known tomes", default = true,
     tip = "At the demon trainer, tomes your demons already know say Known (/mtc marks on||off)." },
+  trainall = { label = "Train all button", default = false,
+    tip = "A \"Train all\" button on the class trainer: asks first with the count and cost, then trains those spells (/mtc trainall on||off)." },
 }
 
 function T.Option(key)
@@ -21,6 +23,7 @@ local function SetOption(key, on)
   T.db.options[key] = on
   T.Print(T.OPTIONS[key].label:lower() .. " " .. OnOff(on))
   pcall(T.Buttons)
+  if T.UpdateTrainAll then pcall(T.UpdateTrainAll) end
 end
 
 local category
@@ -32,11 +35,12 @@ local function Help()
   print("  " .. Cmd("/mtc recipes") .. " - profession recipes")
   print("  " .. Cmd("/mtc button on||off") .. " - All spells button on trainer and spell book" .. Now("button"))
   print("  " .. Cmd("/mtc marks on||off") .. " - mark known demon tomes at the merchant" .. Now("tomes"))
+  print("  " .. Cmd("/mtc trainall on||off") .. " - Train all button on the class trainer" .. Now("trainall"))
   print("  " .. Cmd("/mtc reset") .. " - put the window back")
   print("  Settings: Esc > Options > AddOns > " .. T.TITLE .. " (" .. Cmd("/mtc settings") .. ")")
 end
 
-local OPTION_WORDS = { button = "button", marks = "tomes" }
+local OPTION_WORDS = { button = "button", marks = "tomes", trainall = "trainall" }
 
 SLASH_MEIOTRAINERCOMPARE1 = "/mtc"
 SLASH_MEIOTRAINERCOMPARE2 = "/meiotrainercompare"
@@ -59,11 +63,14 @@ local function Register()
   if not (Settings and Settings.RegisterVerticalLayoutCategory) then return end
   local layout
   category, layout = Settings.RegisterVerticalLayoutCategory(T.TITLE)
-  for _, key in ipairs({ "button", "tomes" }) do
+  for _, key in ipairs({ "button", "tomes", "trainall" }) do
     local o = T.OPTIONS[key]
     local setting = Settings.RegisterAddOnSetting(category, "MEIOTRAINERCOMPARE_" .. key:upper(), key,
       T.db.options, Settings.VarType.Boolean, o.label, o.default)
-    setting:SetValueChangedCallback(function() pcall(T.Buttons) end)
+    setting:SetValueChangedCallback(function()
+      pcall(T.Buttons)
+      if T.UpdateTrainAll then pcall(T.UpdateTrainAll) end
+    end)
     Settings.CreateCheckbox(category, setting, o.tip)
   end
   if layout and CreateSettingsButtonInitializer then

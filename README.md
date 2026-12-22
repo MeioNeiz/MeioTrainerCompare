@@ -32,6 +32,8 @@ remembered from your trainer visits. Replaces What's Training.
 ![The warlock trainer with the All spells list beside it: train now, spells from class
 quests, then levels 34, 36 and 38 with each spell's cost](docs/all-spells.png)
 
+- Train all (off at first): one button on the class trainer that says how many spells and what
+  they cost, and trains them once you agree
 - Demon tomes: which your demons already know, also marked Known at the demon trainer
 - Profession recipes you haven't learned and where to get them
 
@@ -41,6 +43,7 @@ start off.
 - `/mtc`: open the list; `/mtc tomes`: demon tomes; `/mtc recipes`: profession recipes
 - `/mtc button on|off`: All spells button on the trainer and spell book
 - `/mtc marks on|off`: mark known demon tomes at the demon trainer
+- `/mtc trainall on|off`: Train all button on the class trainer
 - `/mtc reset`: put the window back
 
 ## Install
